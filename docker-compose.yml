@@ -1,0 +1,22 @@
+
+version: "3.8"
+services:
+  api:
+    image: node:18
+    working_dir: /app
+    volumes:
+      - ./backend-node:/app
+    command: node src/app.js
+    ports:
+      - "5000:5000"
+    depends_on:
+      - ai-service
+
+  ai-service:
+    image: python:3.10
+    working_dir: /app
+    volumes:
+      - ./ai-python:/app
+    command: python app.py
+    ports:
+      - "5001:5001"
